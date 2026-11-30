@@ -687,6 +687,10 @@
 .hist__cell--silver { background: rgba(206, 216, 232, .14); color: #c8d2e2; border-radius: 3px; }
 .hist__div { display: block; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); line-height: 1; margin-top: 2px; }
 .hist__table th:not(.hist__team) { border-left: 1px solid var(--line); }
+.hist__seasons th.is-season-start { border-left: 1px solid rgba(250, 183, 44, .22); }
+.hist__seasons th:not(.hist__team) { padding-bottom: 10px; }
+.hist__stages th.is-season-start { border-left: 1px solid rgba(250, 183, 44, .22); }
+.hist__cell.is-season-start { border-left: 1px solid rgba(250, 183, 44, .22); }
 
 .archive-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .archive-table th { padding: 8px 10px 8px 0; text-align: left; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--line-strong); }

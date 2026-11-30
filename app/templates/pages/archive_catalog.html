@@ -23,15 +23,17 @@
     <thead>
       <tr class="hist__seasons">
         <th class="hist__team"></th>
+        {% set ns = namespace(first=true) %}
         {% for season in ['2021/22','2022/23','2023/24','2024/25','2025/26'] %}
           {% set cols = matrix.stages | selectattr('season', 'equalto', season) | list %}
-          {% if cols %}<th colspan="{{ cols|length }}">{{ season }}</th>{% endif %}
+          {% if cols %}<th colspan="{{ cols|length }}"{% if not ns.first %} class="is-season-start"{% endif %}>{{ season }}</th>{% set ns.first = false %}{% endif %}
         {% endfor %}
       </tr>
       <tr class="hist__stages">
         <th class="hist__team"></th>
         {% for stage in matrix.stages %}
-          <th title="{{ stage.date[:10] }} · {{ stage.title }}">{{ stage.label }}</th>
+          {% set season_start = not loop.first and stage.season != matrix.stages[loop.index0 - 1].season %}
+          <th class="{% if season_start %}is-season-start{% endif %}" title="{{ stage.date[:10] }} · {{ stage.title }}">{{ stage.label }}</th>
         {% endfor %}
       </tr>
     </thead>
@@ -47,7 +49,8 @@
           {% set cell = matrix.cells.get((tid, stage.id)) %}
           {% set place = cell[0] if cell else None %}
           {% set division = cell[1] if cell else None %}
-          <td class="hist__cell{% if place == 1 %}{% if division == 'Mid' %} hist__cell--silver{% else %} hist__cell--gold{% endif %}{% elif place in (2,3) %} hist__cell--podium{% endif %}">
+          {% set season_start = not loop.first and stage.season != matrix.stages[loop.index0 - 1].season %}
+          <td class="hist__cell{% if season_start %} is-season-start{% endif %}{% if place == 1 %}{% if division == 'Mid' %} hist__cell--silver{% else %} hist__cell--gold{% endif %}{% elif place in (2,3) %} hist__cell--podium{% endif %}">
             {% if place %}<a href="/archive/stage/{{ stage.slug }}">{{ place }}</a>{% if division %}<span class="hist__div">{{ division }}</span>{% endif %}{% endif %}
           </td>
         {% endfor %}
