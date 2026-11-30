@@ -1170,3 +1170,17 @@
   .pstats__col:last-child { border-bottom: 0; }
   .pstat { min-height: 0; }
 }
+
+/* Карточка команды: лидеры */
+.pstat--lead { align-items: center; }
+.tlead { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.tlead__stack { display: inline-flex; flex: none; }
+.tlead__avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: rgba(125, 132, 148, .16); box-shadow: 0 0 0 2px var(--bg); margin-left: -9px; }
+.tlead__avatar:first-child { margin-left: 0; }
+.tlead__name { font-size: 13px; line-height: 1.25; min-width: 0; }
+.tlead__name a { color: var(--text); text-decoration: none; }
+.tlead__name a:hover { color: var(--yellow); }
+.tlead__dot, .tlead__plus { color: var(--dim); }
+.tlead__plus { cursor: help; border-bottom: 1px dotted var(--line-strong); }
+
+.archive-title--display { font-family: "Russo One", "Unbounded", "Jost", sans-serif; letter-spacing: -.01em; }

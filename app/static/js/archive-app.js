@@ -168,7 +168,7 @@
       });
     });
 
-    var players = data.players.map(function (p) {
+    var squad = data.players.map(function (p) {
       var own = { stages: 0, games: 0, goals: 0, assists: 0 };
       (p.by_stage || []).forEach(function (row) {
         if (row[3] !== id) return;
@@ -183,23 +183,141 @@
     }).sort(function (a, b) {
       var pa = a.own.goals + a.own.assists, pb = b.own.goals + b.own.assists;
       return pb - pa || b.own.stages - a.own.stages;
-    }).map(function (item) {
+    });
+
+    var players = squad.map(function (item) {
       var p = item.player, own = item.own;
       return [link('/archive/player/' + p.id, p.name), own.stages, own.games,
         own.goals + own.assists, own.goals, own.assists];
     });
 
+    // лидеры команды по игре, голам и ассистам (с учётом равенства)
+    function topBy(key) {
+      var best = 0, items = [];
+      squad.forEach(function (item) {
+        var value = item.own[key];
+        if (!value) return;
+        if (value > best) { best = value; items = [item]; }
+        else if (value === best) { items.push(item); }
+      });
+      return { value: best, items: items };
+    }
+
+    var seasonsCount = (team.season_stats || []).length;
+
+    // региональная лига: этапы домашнего дивизиона + финалы в тех же сезонах
+    function isFinal(stage) {
+      return /финал/i.test((stage.title || '') + ' ' + (stage.name || ''));
+    }
+    var teamSeasons = {};
+    (team.season_stats || []).forEach(function (row) { teamSeasons[row.season] = 1; });
+
+    var divCount = {};
+    team.stages.forEach(function (row) {
+      var stage = stageById[row[0]];
+      if (!stage || isFinal(stage)) return;
+      divCount[stage.division] = (divCount[stage.division] || 0) + 1;
+    });
+    var homeDiv = Object.keys(divCount).sort(function (a, b) {
+      return divCount[b] - divCount[a];
+    })[0];
+
+    var regionStages = data.stages.filter(function (stage) {
+      return teamSeasons[stage.season] && (stage.division === homeDiv || isFinal(stage));
+    }).length;
+    var regionShare = regionStages
+      ? Math.round(team.stages.length / regionStages * 100) + '% ' +
+        (seasonsCount === 1 ? 'в сезоне' : 'в сезонах')
+      : '';
+
+    var decided = (team.wins || 0) + (team.losses || 0);
+    var winRate = decided ? Math.round(team.wins / decided * 100) : 0;
+    var diff = (team.goals_for || 0) - (team.goals_against || 0);
+    var diffText = (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff);
+
+    function tRow(name, value, sub, accent) {
+      return '<div class="pstat">' +
+        '<span class="pstat__name">' + name + '</span>' +
+        '<span class="pstat__right">' +
+          '<span class="pstat__val' + (accent ? ' pstat__val--top' : '') + '">' + value + '</span>' +
+          (sub ? '<span class="pstat__sub' + (accent ? ' pstat__sub--top' : '') + '">' + sub + '</span>' : '') +
+        '</span>' +
+      '</div>';
+    }
+
+    // 1 лидер — имя; 2 — оба; 3–4 — первый и «+N»; 5+ — строку не показываем
+    function leaderRow(metric, data, forms) {
+      var items = data.items;
+      if (!items.length || items.length > 4) return '';
+
+      var avatars = '<span class="tlead__stack">';
+      var avatarCount = items.length > 2 ? 1 : items.length;
+      items.slice(0, avatarCount).forEach(function (item, index) {
+        var src = item.player.avatar;
+        avatars += src
+          ? '<img class="tlead__avatar" src="' + src + '" alt="" loading="lazy">'
+          : '<span class="tlead__avatar tlead__avatar--empty"></span>';
+      });
+      avatars += '</span>';
+
+      var names;
+      if (items.length > 2) {
+        var extra = items.slice(1).map(function (item) { return item.player.name; }).join(', ');
+        names = '<a href="/archive/player/' + items[0].player.id + '">' + items[0].player.name + '</a>' +
+          ' <span class="tlead__plus" data-tip="' + extra + '">+' + (items.length - 1) + '</span>';
+      } else {
+        names = items.map(function (item) {
+          return '<a href="/archive/player/' + item.player.id + '">' + item.player.name + '</a>';
+        }).join(' <span class="tlead__dot">·</span> ');
+      }
+
+      return '<div class="pstat pstat--lead">' +
+        '<span class="tlead">' + avatars + '<span class="tlead__name">' + names + '</span></span>' +
+        '<span class="pstat__right">' +
+          '<span class="pstat__val">' + data.value + '</span>' +
+          '<span class="pstat__sub">' + plural(data.value, forms[0], forms[1], forms[2]) + '</span>' +
+        '</span>' +
+      '</div>';
+    }
+
+    var spiritText = team.sotg_total ? team.sotg_total.toFixed(2).replace('.', ',') : '—';
+    var spiritSub = team.sotg_total
+      ? 'средний за ' + seasonsCount + ' ' + plural(seasonsCount, 'сезон', 'сезона', 'сезонов')
+      : 'нет данных';
+
+    var teamStats =
+      '<div class="pstats">' +
+        '<div class="pstats__col">' +
+          '<p class="pstats__title">Команда</p>' +
+          tRow('Этапов', team.stages.length, regionShare) +
+          tRow('Игр', team.games || 0, 'в ' + seasonsCount + ' ' + plural(seasonsCount, 'сезоне', 'сезонах', 'сезонах')) +
+          (team.gold ? tRow('Первых мест', team.gold, '', true) : '') +
+        '</div>' +
+        '<div class="pstats__col">' +
+          '<p class="pstats__title">Результат</p>' +
+          tRow('Победы', team.wins || 0, winRate + '% · ' + (team.losses || 0) + ' ' +
+            plural(team.losses || 0, 'поражение', 'поражения', 'поражений')) +
+          tRow('Голы', team.goals_for || 0, (team.goals_against || 0) + ' пропущено · ' + diffText) +
+          tRow('Дух игры', spiritText, spiritSub) +
+        '</div>' +
+        '<div class="pstats__col pstats__col--leaders">' +
+          '<p class="pstats__title">Лидеры</p>' +
+          leaderRow('games', topBy('games'), ['игра', 'игры', 'игр']) +
+          leaderRow('goals', topBy('goals'), ['гол', 'гола', 'голов']) +
+          leaderRow('assists', topBy('assists'), ['ассист', 'ассиста', 'ассистов']) +
+        '</div>' +
+      '</div>';
+
     root.innerHTML =
       crumbs([['/archive', 'Архив'], ['/archive/teams', 'Команды'], [null, team.name]]) +
       '<div class="archive-player__head">' +
-        '<h1 class="archive-title">' + team.name + titleBadge + '</h1>' +
+        '<h1 class="archive-title archive-title--display">' + team.name + titleBadge + '</h1>' +
         (team.avatar ? '<img class="archive-player__avatar" src="' + team.avatar + '" alt="" loading="lazy">' : '') +
       '</div>' +
+      '<p class="archive-player__meta">' + seasonsCount + ' ' +
+        plural(seasonsCount, 'сезон', 'сезона', 'сезонов') + '</p>' +
       (team.note ? '<p class="archive-lead">' + team.note + '</p>' : '') +
-      stats([[team.stages.length, plural(team.stages.length, 'этап', 'этапа', 'этапов')],
-        [team.gold + team.silver, plural(team.gold + team.silver, 'победа', 'победы', 'побед')],
-        [team.games, plural(team.games, 'игра', 'игры', 'игр')], [team.wins + '–' + team.losses, 'победы'],
-        [team.goals_for + '–' + team.goals_against, 'голы']]) +
+      teamStats +
       '<h2 class="archive-h2">Сезоны</h2>' +
       table(['Сезон', 'Лучшее место', 'Этапов', 'Игр', 'В–П', 'Голы', 'Дух'], seasonRows) +
       '<h2 class="archive-h2">Этапы</h2>' +
@@ -435,7 +553,7 @@
       crumbs([['/archive', 'Архив'], ['/archive/players', 'Игроки'], [null, player.name]]) +
       '<div class="archive-player">' +
         '<div class="archive-player__head">' +
-          '<h1 class="archive-title">' + player.name + '</h1>' + avatar +
+          '<h1 class="archive-title archive-title--display">' + player.name + '</h1>' + avatar +
         '</div>' +
         '<p class="archive-player__meta">' + meta + '</p>' +
         (player.note ? '<p class="archive-lead">' + player.note + '</p>' : '') +
