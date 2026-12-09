@@ -423,7 +423,8 @@
 
 /* ---------- Главная ---------- */
 
-.page { position: relative; isolation: isolate; }
+.page { position: relative; isolation: isolate; overflow: clip; }
+@supports not (overflow: clip) { .page { overflow-x: hidden; } }
 
 .glow {
   position: absolute;
