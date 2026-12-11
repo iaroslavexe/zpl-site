@@ -15,6 +15,7 @@ jobs:
       # Поддерживаем и secret, и variable — чтобы не спотыкаться на том,
       # куда именно добавили токен.
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+      YC_KEY: ${{ secrets.YC_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +28,37 @@ jobs:
 
       - name: Сборка статики
         run: python -m app.build
+
+      - name: Подготовка зеркала для Яндекс Object Storage
+        run: python scripts/mirror_prepare.py
+
+      - name: Проверка доступа к Яндекс Object Storage
+        run: |
+          if [ -n "$YC_KEY" ]; then
+            echo "ключ найден — зеркало будет обновлено"
+          else
+            echo "::warning::YC_ACCESS_KEY не найден — зеркало пропущено"
+          fi
+
+      - name: Деплой зеркала в Яндекс Object Storage
+        if: env.YC_KEY != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_KEY }}
+          AWS_DEFAULT_REGION: ru-central1
+        run: |
+          aws --version
+          aws s3 sync dist-mirror/ s3://zpl-mirror/ \
+            --endpoint-url https://storage.yandexcloud.net \
+            --delete --exclude "static/*" \
+            --cache-control "public, max-age=0, must-revalidate"
+          aws s3 sync dist-mirror/static/ s3://zpl-mirror/static/ \
+            --endpoint-url https://storage.yandexcloud.net \
+            --delete --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp dist-mirror/static/fonts/ s3://zpl-mirror/static/fonts/ \
+            --recursive --endpoint-url https://storage.yandexcloud.net \
+            --content-type "font/woff2" \
+            --cache-control "public, max-age=31536000, immutable"
 
       - name: Проверка доступа к Cloudflare
         run: |
