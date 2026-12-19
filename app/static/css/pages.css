@@ -479,6 +479,7 @@
 .home-next__count { font-size: 12.5px; color: var(--dim); white-space: nowrap; }
 .home-next__count b { color: var(--yellow); }
 .home-next__cta { margin-top: 18px; }
+.home-next__soon { margin: 18px 0 0; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 
 .rule { height: 1px; background: var(--line); margin: 28px 0 0; }
 

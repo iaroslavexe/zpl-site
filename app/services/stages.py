@@ -2,6 +2,18 @@
 from app.services.storage import load
 
 
+def _head_to_head(games: list, a: str, b: str) -> int:
+    """1 — a обыграл b, -1 — наоборот, 0 — встречи не было."""
+    for game in games:
+        if {game["home"], game["visitor"]} != {a, b}:
+            continue
+        home_won = game["home_score"] > game["visitor_score"]
+        if game["home"] == a:
+            return 1 if home_won else -1
+        return -1 if home_won else 1
+    return 0
+
+
 def _group_table(games: list) -> list[dict]:
     stats: dict[str, dict] = {}
     for game in games:
@@ -17,7 +29,21 @@ def _group_table(games: list) -> list[dict]:
             else:
                 row["losses"] += 1
 
-    rows = sorted(stats.values(), key=lambda r: (-r["wins"], -(r["plus"] - r["minus"]), r["team"]))
+    def sort_key(row):
+        return (-row["wins"], -(row["plus"] - row["minus"]), row["team"])
+
+    # при равенстве побед у двух команд решает личная встреча
+    rows = sorted(stats.values(), key=sort_key)
+    by_wins: dict[int, list[dict]] = {}
+    for row in rows:
+        by_wins.setdefault(row["wins"], []).append(row)
+    for tied in by_wins.values():
+        if len(tied) == 2:
+            a, b = tied
+            result = _head_to_head(games, a["team"], b["team"])
+            if result < 0:
+                ia, ib = rows.index(a), rows.index(b)
+                rows[ia], rows[ib] = b, a
     for place, row in enumerate(rows, 1):
         row["place"] = place
         row["diff"] = row["plus"] - row["minus"]

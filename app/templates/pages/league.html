@@ -17,13 +17,15 @@
         через <b>{{ next_stage.days_left }}</b> <span data-days-word>{{ next_stage.days_word }}</span>
       </span>
     </div>
-    <div class="home-next__date">{{ next_stage.day_month }}</div>
+    <div class="home-next__date">{{ next_stage.day_month_full }}</div>
     <div class="home-next__rule"></div>
     <div class="home-next__meta">
       <span>{{ next_stage.title }} этап</span><i>/</i><span>{{ next_stage.weekday }}</span>{% if next_stage.place %}<i>/</i><span>{{ next_stage.place }}</span>{% endif %}
     </div>
     {% if next_stage.registration_url %}
     <a class="btn btn--ghost home-next__cta" href="{{ next_stage.registration_url }}">Регистрация</a>
+    {% else %}
+    <p class="home-next__soon">Регистрация откроется скоро</p>
     {% endif %}
   </div>
   {% endif %}

@@ -33,15 +33,14 @@
       "id": "3",
       "title": "III",
       "date": "2026-12-19",
-      "status": "upcoming",
-      "registration_url": "https://ultisport.ru/zimnyaya-liga-26-27-3etap",
+      "status": "done",
       "place": "Королёв"
     },
     {
       "id": "4",
       "title": "IV",
       "date": "2027-01-23",
-      "status": "planned",
+      "status": "upcoming",
       "place": "Королёв"
     }
   ],
@@ -53,7 +52,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_4bb56c8c59b3ad71ad1dd62eb886fe30.jpg",
       "results": {
         "1": 230,
-        "2": 250
+        "2": 250,
+        "3": 250
       }
     },
     {
@@ -63,7 +63,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_467b7013266e3acbcb153a905498c6dc.jpg",
       "results": {
         "1": 250,
-        "2": 230
+        "2": 230,
+        "3": 205
       }
     },
     {
@@ -73,7 +74,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_609b8731c76e0e658920077b7e2036d7.jpg",
       "results": {
         "1": 222,
-        "2": 222
+        "2": 222,
+        "3": 222
       }
     },
     {
@@ -83,7 +85,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_8957326033522d4cec876d1dfa947028.jpg",
       "results": {
         "1": 210,
-        "2": 210
+        "2": 210,
+        "3": 230
       }
     },
     {
@@ -93,7 +96,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_e5c6f9bbc5552808289ed725a9c82238.jpg",
       "results": {
         "1": 190,
-        "2": 205
+        "2": 205,
+        "3": 210
       }
     },
     {
@@ -103,7 +107,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_467b7013266e3acbcb153a905498c6dc.jpg",
       "results": {
         "1": 205,
-        "2": 150
+        "2": 150,
+        "3": 182
       }
     },
     {
@@ -113,7 +118,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_b3989986fe119859a88b232a8a9ed180.jpg",
       "results": {
         "1": 162,
-        "2": 190
+        "2": 190,
+        "3": 190
       }
     },
     {
@@ -123,7 +129,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_9540c38fd9421bfbc51ba003a2a801d9.jpg",
       "results": {
         "1": 182,
-        "2": 170
+        "2": 170,
+        "3": 162
       }
     },
     {
@@ -133,7 +140,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_303e1f5fcfbd8437001461f7baf60b29.jpg",
       "results": {
         "1": 170,
-        "2": 162
+        "2": 162,
+        "3": 170
       }
     },
     {
@@ -143,7 +151,8 @@
       "avatar": "https://avatar.ultisport.ru/upload/resized/192_99a5a4fca79eaf6b42225391453cc6df.jpg",
       "results": {
         "1": 141,
-        "2": 182
+        "2": 182,
+        "3": 150
       }
     },
     {
@@ -164,6 +173,22 @@
       "results": {
         "1": 130,
         "2": 130
+      }
+    },
+    {
+      "key": "belashapka",
+      "name": "БелаШапка",
+      "avatar": "https://avatar.ultisport.ru/upload/resized/192_8957326033522d4cec876d1dfa947028.jpg",
+      "results": {
+        "3": 141
+      }
+    },
+    {
+      "key": "finaltimat",
+      "name": "ФинАлтимат",
+      "avatar": "https://avatar.ultisport.ru/upload/resized/192_2e15688f9ae1c419c696b7fa2f3b8bc6.jpg",
+      "results": {
+        "3": 130
       }
     }
   ],

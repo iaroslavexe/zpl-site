@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "synced_at": "2026-11-23T18:12+03:00",
+  "synced_at": "2026-12-19T22:29+03:00",
   "stages": [
     {
       "id": "1",
@@ -595,16 +595,291 @@
       "status": "upcoming",
       "registration_url": "https://ultisport.ru/zimnyaya-liga-26-27-3etap",
       "place": "Королёв",
-      "games": [],
+      "games": [
+        {
+          "id": 16096,
+          "time": "09:00",
+          "home": "Бивни",
+          "visitor": "БелаШапка",
+          "home_score": 5,
+          "visitor_score": 8,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16097,
+          "time": "09:22",
+          "home": "Oo'long Tea'm",
+          "visitor": "Френдзона Бьянко",
+          "home_score": 10,
+          "visitor_score": 9,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16098,
+          "time": "09:44",
+          "home": "Pu'er tea'm",
+          "visitor": "RusMixed",
+          "home_score": 7,
+          "visitor_score": 9,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16099,
+          "time": "10:06",
+          "home": "Гадюки",
+          "visitor": "Епесок",
+          "home_score": 8,
+          "visitor_score": 6,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16100,
+          "time": "10:28",
+          "home": "Кобры",
+          "visitor": "МГУ",
+          "home_score": 11,
+          "visitor_score": 2,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16101,
+          "time": "10:50",
+          "home": "Angry Birds",
+          "visitor": "ФинАлтимат",
+          "home_score": 6,
+          "visitor_score": 8,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16102,
+          "time": "11:12",
+          "home": "Oo'long Tea'm",
+          "visitor": "БелаШапка",
+          "home_score": 8,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16103,
+          "time": "11:34",
+          "home": "Бивни",
+          "visitor": "Френдзона Бьянко",
+          "home_score": 8,
+          "visitor_score": 4,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16104,
+          "time": "11:56",
+          "home": "Гадюки",
+          "visitor": "RusMixed",
+          "home_score": 7,
+          "visitor_score": 8,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16105,
+          "time": "12:18",
+          "home": "Pu'er tea'm",
+          "visitor": "Епесок",
+          "home_score": 6,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16106,
+          "time": "12:40",
+          "home": "Кобры",
+          "visitor": "ФинАлтимат",
+          "home_score": 11,
+          "visitor_score": 4,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16107,
+          "time": "13:02",
+          "home": "Angry Birds",
+          "visitor": "МГУ",
+          "home_score": 7,
+          "visitor_score": 5,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16108,
+          "time": "13:24",
+          "home": "Oo'long Tea'm",
+          "visitor": "Бивни",
+          "home_score": 3,
+          "visitor_score": 11,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16109,
+          "time": "13:46",
+          "home": "Френдзона Бьянко",
+          "visitor": "БелаШапка",
+          "home_score": 9,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16110,
+          "time": "14:08",
+          "home": "Гадюки",
+          "visitor": "Pu'er tea'm",
+          "home_score": 8,
+          "visitor_score": 6,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16111,
+          "time": "14:30",
+          "home": "Епесок",
+          "visitor": "RusMixed",
+          "home_score": 9,
+          "visitor_score": 8,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16112,
+          "time": "14:52",
+          "home": "Кобры",
+          "visitor": "Angry Birds",
+          "home_score": 9,
+          "visitor_score": 5,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16113,
+          "time": "15:14",
+          "home": "МГУ",
+          "visitor": "ФинАлтимат",
+          "home_score": 7,
+          "visitor_score": 4,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16114,
+          "time": "15:36",
+          "home": "Епесок",
+          "visitor": "Бивни",
+          "home_score": 9,
+          "visitor_score": 3,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16115,
+          "time": "15:58",
+          "home": "Pu'er tea'm",
+          "visitor": "Кобры",
+          "home_score": 9,
+          "visitor_score": 10,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16116,
+          "time": "16:20",
+          "home": "МГУ",
+          "visitor": "Френдзона Бьянко",
+          "home_score": 10,
+          "visitor_score": 9,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16117,
+          "time": "16:42",
+          "home": "Oo'long Tea'm",
+          "visitor": "Angry Birds",
+          "home_score": 8,
+          "visitor_score": 5,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16118,
+          "time": "17:04",
+          "home": "ФинАлтимат",
+          "visitor": "БелаШапка",
+          "home_score": 6,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16119,
+          "time": "17:26",
+          "home": "Гадюки",
+          "visitor": "Кобры",
+          "home_score": 8,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16120,
+          "time": "17:48",
+          "home": "RusMixed",
+          "visitor": "Епесок",
+          "home_score": 5,
+          "visitor_score": 3,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16121,
+          "time": "18:10",
+          "home": "Бивни",
+          "visitor": "Pu'er tea'm",
+          "home_score": 6,
+          "visitor_score": 9,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16122,
+          "time": "18:32",
+          "home": "МГУ",
+          "visitor": "Oo'long Tea'm",
+          "home_score": 7,
+          "visitor_score": 8,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16123,
+          "time": "18:54",
+          "home": "Френдзона Бьянко",
+          "visitor": "Angry Birds",
+          "home_score": 6,
+          "visitor_score": 7,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16124,
+          "time": "19:16",
+          "home": "Гадюки",
+          "visitor": "RusMixed",
+          "home_score": 8,
+          "visitor_score": 6,
+          "status": "FINISHED"
+        },
+        {
+          "id": 16125,
+          "time": "19:38",
+          "home": "Кобры",
+          "visitor": "Епесок",
+          "home_score": 8,
+          "visitor_score": 10,
+          "status": "FINISHED"
+        }
+      ],
       "teams": {
         "Кобры": "https://avatar.ultisport.ru/upload/resized/192_e5c6f9bbc5552808289ed725a9c82238.jpg",
-        "Гадюки": "https://avatar.ultisport.ru/upload/resized/192_4bb56c8c59b3ad71ad1dd62eb886fe30.jpg",
+        "Бивни": "https://avatar.ultisport.ru/upload/resized/192_b3989986fe119859a88b232a8a9ed180.jpg",
         "RusMixed": "https://avatar.ultisport.ru/upload/resized/192_8957326033522d4cec876d1dfa947028.jpg",
-        "RusMixed 2": "https://avatar.ultisport.ru/upload/resized/192_8957326033522d4cec876d1dfa947028.jpg",
+        "Епесок": "https://avatar.ultisport.ru/upload/resized/192_609b8731c76e0e658920077b7e2036d7.jpg",
+        "БелаШапка": "https://avatar.ultisport.ru/upload/resized/192_8957326033522d4cec876d1dfa947028.jpg",
         "МГУ": "https://avatar.ultisport.ru/upload/resized/192_303e1f5fcfbd8437001461f7baf60b29.jpg",
+        "Angry Birds": "https://avatar.ultisport.ru/upload/resized/192_9540c38fd9421bfbc51ba003a2a801d9.jpg",
         "Pu'er tea'm": "https://avatar.ultisport.ru/upload/resized/192_467b7013266e3acbcb153a905498c6dc.jpg",
-        "Френдзона Россо": "https://avatar.ultisport.ru/upload/resized/192_99a5a4fca79eaf6b42225391453cc6df.jpg",
-        "Френдзона Бьянко": "https://avatar.ultisport.ru/upload/resized/192_99a5a4fca79eaf6b42225391453cc6df.jpg"
+        "ФинАлтимат": "https://avatar.ultisport.ru/upload/resized/192_2e15688f9ae1c419c696b7fa2f3b8bc6.jpg",
+        "Френдзона Бьянко": "https://avatar.ultisport.ru/upload/resized/192_99a5a4fca79eaf6b42225391453cc6df.jpg",
+        "Oo'long Tea'm": "https://avatar.ultisport.ru/upload/resized/192_467b7013266e3acbcb153a905498c6dc.jpg",
+        "Гадюки": "https://avatar.ultisport.ru/upload/resized/192_4bb56c8c59b3ad71ad1dd62eb886fe30.jpg"
       }
     },
     {

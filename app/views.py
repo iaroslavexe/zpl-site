@@ -48,9 +48,11 @@ def stage_view(stage: dict) -> dict:
     else:
         human = f"{value.day} {MONTHS_FULL[value.month]}, {WEEKDAYS[value.weekday()]}"
 
+    day_month = f"{value.day} {MONTHS_FULL[value.month]}"
     return {
         **stage,
-        "day_month": f"{value.day} {MONTHS_FULL[value.month]}",
+        "day_month": day_month,
+        "day_month_full": day_month if value.year == date.today().year else f"{day_month} {value.year}",
         "weekday": WEEKDAYS[value.weekday()],
         "human_date": human,
         "days_left": left if left > 0 else None,
