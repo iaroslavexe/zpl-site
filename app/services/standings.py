@@ -1,18 +1,29 @@
 """Зачёт: очки за место на этапе → место, сумма, ранжирование."""
 from app.services.storage import load
 
-# насколько сильно заливать ячейку: от 1-го места к последнему
-_TOP_RGB = (250, 183, 44)     # жёлтый
-_LOW_RGB = (59, 69, 87)       # серо-синий
+# заливка ячейки: подиум цветом, остальные места — приглушённый сине-серый
+_GOLD = (250, 183, 44)
+_SILVER = (200, 212, 230)
+_BRONZE = (186, 120, 72)
+_SLATE = (90, 104, 128)
+
+
+def _rgba(rgb: tuple[int, int, int], alpha: float) -> str:
+    return f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, {alpha:.2f})"
 
 
 def _tint(place: int, teams: int) -> str:
-    t = 1 - (place - 1) / max(teams - 1, 1)
-    r = round(_LOW_RGB[0] + (_TOP_RGB[0] - _LOW_RGB[0]) * t)
-    g = round(_LOW_RGB[1] + (_TOP_RGB[1] - _LOW_RGB[1]) * t)
-    b = round(_LOW_RGB[2] + (_TOP_RGB[2] - _LOW_RGB[2]) * t)
-    a = 0.10 + 0.24 * t
-    return f"rgba({r}, {g}, {b}, {a:.2f})"
+    if place == 1:
+        return _rgba(_GOLD, 0.40)
+    if place == 2:
+        return _rgba(_SILVER, 0.34)
+    if place == 3:
+        return _rgba(_BRONZE, 0.34)
+    if teams <= 4 or place >= teams:
+        return "transparent"
+    # от 4-го места (0.20) к последнему (0) — шаг заметнее
+    alpha = 0.20 * (teams - place) / (teams - 4)
+    return _rgba(_SLATE, alpha)
 
 
 def build() -> dict:
@@ -23,6 +34,7 @@ def build() -> dict:
     stages = data["stages"]
     by_place = {points: i + 1 for i, points in enumerate(data["points_by_place"])}
     teams_count = len(data["teams"])
+    podium_places = len(data["points_by_place"])
 
     rows = []
     for team in data["teams"]:
@@ -36,7 +48,7 @@ def build() -> dict:
             cells[stage["id"]] = {
                 "place": place,
                 "points": points,
-                "tint": _tint(place, teams_count) if place else "transparent",
+                "tint": _tint(place, podium_places) if place else "transparent",
             }
             # тай-брейк считаем по последнему завершённому этапу, а не по лучшему
             if stage.get("status") == "done":
