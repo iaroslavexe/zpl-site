@@ -17,18 +17,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "dist"
 DST = ROOT / "dist-mirror"
+DST_YANDEX = ROOT / "dist-yandex"
 
 SKIP_FILES = {"_headers", "_redirects"}
 SKIP_RELATIVE = {Path("archive/entity.html")}
 KEEP_AS_IS = {"index.html", "404.html"}
 
 
-def copy_tree() -> None:
-    if DST.exists():
-        shutil.rmtree(DST)
+def copy_tree(dst: Path) -> None:
+    if dst.exists():
+        shutil.rmtree(dst)
     shutil.copytree(
         SRC,
-        DST,
+        dst,
         ignore=lambda directory, names: [
             name
             for name in names
@@ -38,32 +39,40 @@ def copy_tree() -> None:
     )
 
 
-def flatten_pages() -> None:
+def flatten_pages(dst: Path) -> None:
     """X.html -> X/index.html, кроме index.html и 404.html."""
-    for page in sorted(DST.glob("*.html")):
+    for page in sorted(dst.glob("*.html")):
         if page.name in KEEP_AS_IS:
             continue
-        target = DST / page.stem / "index.html"
+        target = dst / page.stem / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         page.replace(target)
 
 
-def write_robots() -> None:
-    (DST / "robots.txt").write_text(
-        "User-agent: *\nDisallow: /\n", encoding="utf-8"
-    )
+def write_robots(dst: Path, disallow: bool) -> None:
+    if disallow:
+        (dst / "robots.txt").write_text(
+            "User-agent: *\nDisallow: /\n", encoding="utf-8"
+        )
 
 
 def main() -> None:
     if not SRC.exists():
         raise SystemExit("нет dist/ — сначала запусти python -m app.build")
-    copy_tree()
-    flatten_pages()
-    write_robots()
 
-    pages = sum(1 for _ in DST.rglob("index.html"))
-    total = sum(1 for _ in DST.rglob("*") if _.is_file())
-    print(f"dist-mirror готов: {pages} страниц, {total} файлов")
+    # основной домен: обычный robots.txt с карты сайта (из dist/)
+    copy_tree(DST_YANDEX)
+    flatten_pages(DST_YANDEX)
+
+    # зеркало: не индексируем, чтобы не плодить дубли
+    copy_tree(DST)
+    flatten_pages(DST)
+    write_robots(DST, disallow=True)
+
+    for name, dst in (("dist-yandex", DST_YANDEX), ("dist-mirror", DST)):
+        pages = sum(1 for _ in dst.rglob("index.html"))
+        total = sum(1 for _ in dst.rglob("*") if _.is_file())
+        print(f"{name} готов: {pages} страниц, {total} файлов")
 
 
 if __name__ == "__main__":

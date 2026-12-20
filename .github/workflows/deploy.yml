@@ -29,36 +29,8 @@ jobs:
       - name: Сборка статики
         run: python -m app.build
 
-      - name: Подготовка зеркала для Яндекс Object Storage
+      - name: Подготовка макетов для Яндекс Object Storage
         run: python scripts/mirror_prepare.py
-
-      - name: Проверка доступа к Яндекс Object Storage
-        run: |
-          if [ -n "$YC_KEY" ]; then
-            echo "ключ найден — зеркало будет обновлено"
-          else
-            echo "::warning::YC_ACCESS_KEY не найден — зеркало пропущено"
-          fi
-
-      - name: Деплой зеркала в Яндекс Object Storage
-        if: env.YC_KEY != ''
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_KEY }}
-          AWS_DEFAULT_REGION: ru-central1
-        run: |
-          aws --version
-          aws s3 sync dist-mirror/ s3://zpl-mirror/ \
-            --endpoint-url https://storage.yandexcloud.net \
-            --delete --exclude "static/*" \
-            --cache-control "public, max-age=0, must-revalidate"
-          aws s3 sync dist-mirror/static/ s3://zpl-mirror/static/ \
-            --endpoint-url https://storage.yandexcloud.net \
-            --delete --cache-control "public, max-age=31536000, immutable"
-          aws s3 cp dist-mirror/static/fonts/ s3://zpl-mirror/static/fonts/ \
-            --recursive --endpoint-url https://storage.yandexcloud.net \
-            --content-type "font/woff2" \
-            --cache-control "public, max-age=31536000, immutable"
 
       - name: Проверка доступа к Cloudflare
         run: |
@@ -75,3 +47,37 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=zpl-site --branch=main
+
+      - name: Проверка доступа к Яндекс Object Storage
+        run: |
+          if [ -n "$YC_KEY" ]; then
+            echo "ключ найден — сайт и зеркало будут обновлены"
+          else
+            echo "::warning::YC_ACCESS_KEY не найден — Яндекс пропущен"
+          fi
+
+      - name: Деплой в Яндекс Object Storage
+        if: env.YC_KEY != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_KEY }}
+          AWS_DEFAULT_REGION: ru-central1
+        run: |
+          aws --version
+          upload() {
+            src="$1"; bucket="$2"
+            echo "→ $bucket ($src)"
+            aws s3 sync "$src/" "s3://$bucket/" \
+              --endpoint-url https://storage.yandexcloud.net \
+              --delete --exclude "static/*" \
+              --cache-control "public, max-age=0, must-revalidate"
+            aws s3 sync "$src/static/" "s3://$bucket/static/" \
+              --endpoint-url https://storage.yandexcloud.net \
+              --delete --cache-control "public, max-age=31536000, immutable"
+            aws s3 cp "$src/static/fonts/" "s3://$bucket/static/fonts/" \
+              --recursive --endpoint-url https://storage.yandexcloud.net \
+              --content-type "font/woff2" \
+              --cache-control "public, max-age=31536000, immutable"
+          }
+          upload dist-mirror zpl-mirror
+          upload dist-yandex zpl.beachultimate.ru
